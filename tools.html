@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}功能按键 - Windows 工具箱{% endblock %}
+{% block content %}
+<style>
+.anim-item{
+    opacity:0;
+    transform:translateY(14px);
+}
+.anim-logo{animation:fadeUp 0.6s ease-out 0.2s forwards;}
+.anim-h1{animation:fadeUp 0.6s ease-out 0.6s forwards;}
+.anim-sub{animation:fadeUp 0.6s ease-out 1.0s forwards;}
+.anim-card{animation:fadeUp 0.6s ease-out 1.4s forwards;}
+@keyframes fadeUp{
+    0%{opacity:0;transform:translateY(14px);}
+    100%{opacity:1;transform:translateY(0);}
+}
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding-top: 80px;
+}
+.blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.6;
+    pointer-events:none;
+}
+.tool-grid{
+    max-width: 1200px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    padding: 0 20px;
+}
+.tool-card{
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+}
+.tool-icon{
+    font-size: 44px;
+    margin-bottom: 12px;
+}
+.tool-name{
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.tool-desc{
+    font-size: 13px;
+    color: var(--text-fade);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+.tool-btn{
+    display: inline-block;
+    padding: 7px 20px;
+    background:#7b61ff;
+    color:#fff;
+    border-radius: 8px;
+    font-size:14px;
+    transition:0.2s;
+}
+.tool-btn:hover{
+    background:#8c74ff;
+}
+</style>
+<section class="hero" id="heroWrap">
+    <div class="container">
+        <div class="logo anim-item anim-logo">🧰</div>
+        <h1 class="anim-item anim-h1">功能按键</h1>
+        <p class="subtitle anim-item anim-sub">工具箱内置全部小工具一览</p>
+
+        <div class="tool-grid anim-item anim-card">
+            <div class="tool-card">
+                <div class="tool-icon">📝</div>
+                <div class="tool-name">简易记事本</div>
+                <div class="tool-desc">轻量文本编辑工具</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🧮</div>
+                <div class="tool-name">科学计算器</div>
+                <div class="tool-desc">支持科学计算功能</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📷</div>
+                <div class="tool-name">截图工具</div>
+                <div class="tool-desc">快速截图与标注</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">⏱️</div>
+                <div class="tool-name">番茄钟</div>
+                <div class="tool-desc">专注计时效率工具</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📋</div>
+                <div class="tool-name">剪贴板历史</div>
+                <div class="tool-desc">记录复制粘贴历史</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🌐</div>
+                <div class="tool-name">翻译助手</div>
+                <div class="tool-desc">多语言互译工具</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🔐</div>
+                <div class="tool-name">文件校验</div>
+                <div class="tool-desc">MD5/SHA哈希校验</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🎨</div>
+                <div class="tool-name">取色器</div>
+                <div class="tool-desc">屏幕颜色拾取工具</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📱</div>
+                <div class="tool-name">二维码生成</div>
+                <div class="tool-desc">快速生成二维码</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📐</div>
+                <div class="tool-name">单位换算</div>
+                <div class="tool-desc">长度重量货币换算</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🗑️</div>
+                <div class="tool-name">文件粉碎</div>
+                <div class="tool-desc">彻底删除无法恢复文件</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🧹</div>
+                <div class="tool-name">C盘清理工具</div>
+                <div class="tool-desc">系统垃圾一键清理</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🖨️</div>
+                <div class="tool-name">批量重命名</div>
+                <div class="tool-desc">文件批量改名</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📊</div>
+                <div class="tool-name">进程管理器</div>
+                <div class="tool-desc">查看与结束进程</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🔍</div>
+                <div class="tool-name">重复查找</div>
+                <div class="tool-desc">扫描重复占用文件</div>
+                <a href="#" class="tool-btn">查看详情</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const wrap = document.getElementById('heroWrap');
+const colors = [
+    'var(--bg-gradient-1)',
+    'var(--bg-gradient-2)',
+    'var(--bg-gradient-3)'
+];
+const sizes = [260,320,380,420,480,300];
+const blobList = [];
+class BlobParticle {
+    constructor(){
+        this.el = document.createElement('div');
+        this.el.className = 'blob';
+        this.el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        const size = sizes[Math.floor(Math.random()*sizes.length)];
+        this.size = size;
+        this.el.style.width = size+'px';
+        this.el.style.height = size+'px';
+        this.el.style.opacity = (0.32 + Math.random()*0.28).toFixed(2);
+        wrap.appendChild(this.el);
+        this.x = Math.random() * wrap.clientWidth;
+        this.y = Math.random() * wrap.clientHeight;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.4 + Math.random() * 0.6;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.render();
+    }
+    update(){
+        this.x += this.vx;
+        this.y += this.vy;
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        const s = this.size;
+        if(this.x <= 0 || this.x >= w - s){
+            this.vx *= -1;
+            this.x = Math.max(0, Math.min(w-s, this.x));
+        }
+        if(this.y <= 0 || this.y >= h - s){
+            this.vy *= -1;
+            this.y = Math.max(0, Math.min(h-s, this.y));
+        }
+        this.render();
+    }
+    render(){
+        this.el.style.left = this.x + 'px';
+        this.el.style.top = this.y + 'px';
+    }
+}
+for(let i=0;i<6;i++){
+    blobList.push(new BlobParticle());
+}
+function animate(){
+    blobList.forEach(b=>b.update());
+    requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('resize',()=>{});
+</script>
+{% endblock %}

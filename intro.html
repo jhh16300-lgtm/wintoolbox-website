@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}产品介绍 - Windows 工具箱{% endblock %}
+
+{% block content %}
+<style>
+.anim-item{
+    opacity:0;
+    transform:translateY(14px);
+}
+.anim-logo{animation:fadeUp 0.6s ease-out 0.2s forwards;}
+.anim-h1{animation:fadeUp 0.6s ease-out 0.6s forwards;}
+.anim-sub{animation:fadeUp 0.6s ease-out 1.0s forwards;}
+.anim-card{animation:fadeUp 0.6s ease-out 1.4s forwards;}
+@keyframes fadeUp{
+    0%{opacity:0;transform:translateY(14px);}
+    100%{opacity:1;transform:translateY(0);}
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+.blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.6;
+    pointer-events:none;
+}
+</style>
+<section class="hero" id="heroWrap">
+    <div class="container">
+        <div class="logo anim-item anim-logo">📋</div>
+        <h1 class="anim-item anim-h1">产品介绍</h1>
+        <p class="subtitle anim-item anim-sub">Windows工具箱详细功能说明</p>
+
+        <div style="text-align:left; max-width:620px; margin:0 auto;" class="anim-item anim-card">
+            <div class="log-card">
+                <ul class="log-list">
+                    <li>📊 硬件状态实时监控，CPU/内存/磁盘占用可视化</li>
+                    <li>⚡ 多线程高速下载工具，支持断点续传</li>
+                    <li>📦 应用盒：收纳各类轻量小工具，一键启动</li>
+                    <li>🎨 自定义界面主题，多种流光渐变背景</li>
+                    <li>🔍 硬件信息完整读取，无需额外软件</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const wrap = document.getElementById('heroWrap');
+const colors = [
+    'var(--bg-gradient-1)',
+    'var(--bg-gradient-2)',
+    'var(--bg-gradient-3)'
+];
+const sizes = [260,320,380,420,480,300];
+const blobList = [];
+
+class BlobParticle {
+    constructor(){
+        this.el = document.createElement('div');
+        this.el.className = 'blob';
+        this.el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        const size = sizes[Math.floor(Math.random()*sizes.length)];
+        this.size = size;
+        this.el.style.width = size+'px';
+        this.el.style.height = size+'px';
+        this.el.style.opacity = (0.32 + Math.random()*0.28).toFixed(2);
+
+        wrap.appendChild(this.el);
+
+        this.x = Math.random() * wrap.clientWidth;
+        this.y = Math.random() * wrap.clientHeight;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.4 + Math.random() * 0.6;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+
+        this.render();
+    }
+    update(){
+        this.x += this.vx;
+        this.y += this.vy;
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        const s = this.size;
+
+        if(this.x <= 0 || this.x >= w - s){
+            this.vx *= -1;
+            this.x = Math.max(0, Math.min(w-s, this.x));
+        }
+        if(this.y <= 0 || this.y >= h - s){
+            this.vy *= -1;
+            this.y = Math.max(0, Math.min(h-s, this.y));
+        }
+        this.render();
+    }
+    render(){
+        this.el.style.left = this.x + 'px';
+        this.el.style.top = this.y + 'px';
+    }
+}
+
+for(let i=0;i<6;i++){
+    blobList.push(new BlobParticle());
+}
+
+function animate(){
+    blobList.forEach(b=>b.update());
+    requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('resize',()=>{});
+</script>
+{% endblock %}
